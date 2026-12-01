@@ -399,3 +399,8 @@ def load_receipt(request):
                                                                  "page_name": "receipts.add_receipt",
                                                                  "payment_methods": payment_methods,
                                                                  })
+
+def ip_camera_at_home(request):
+    logger.info("ip_camera_at_home 👀...")
+
+    return render(request, 'ip_camera_at_home.html')

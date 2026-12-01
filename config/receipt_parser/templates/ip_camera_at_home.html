@@ -1,0 +1,54 @@
+<video id="camera" autoplay playsinline></video>
+
+<button onclick="startCamera()">
+    Start camera
+</button>
+
+<script>
+  const video = document.getElementById("camera");
+
+  async function startCamera() {
+      try {
+          const stream = await navigator.mediaDevices.getUserMedia({
+              video: {
+                  facingMode: "environment",
+                  width: { ideal: 1920 },
+                  height: { ideal: 1080 },
+                  frameRate: { ideal: 15 }
+              },
+              audio: false
+          });
+
+          video.srcObject = stream;
+
+      } catch (error) {
+          console.error("Camera access failed:", error);
+      }
+  }
+
+  async function sendFrame() {
+    const canvas = document.createElement("canvas");
+
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    const context = canvas.getContext("2d");
+    context.drawImage(video, 0, 0);
+
+    canvas.toBlob(async (blob) => {
+        if (!blob) return;
+
+        await fetch("/camera/frame/", {
+            method: "POST",
+            headers: {
+                "Content-Type": "image/jpeg",
+                "X-CSRFToken": csrfToken
+            },
+            body: blob
+        });
+
+    }, "image/jpeg", 0.85);
+  }
+
+  setInterval(sendFrame, 500);
+</script>

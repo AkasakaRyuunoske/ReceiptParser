@@ -3,7 +3,7 @@ from django.urls import path
 from .view.dashboard import dashboard_page, receipts_for_day
 from .view.products_catalog import products_catalog_page, get_store_data_and_associated_products, get_product_overview
 from .views import stream_inference, debugg, add_receipt_page, receipts_page, receipts_storage, \
-    settings_page, upload_input_image, create_receipt, load_receipt
+    settings_page, upload_input_image, create_receipt, load_receipt, ip_camera_at_home
 
 urlpatterns = [
     path("", dashboard_page, name="home"),
@@ -21,4 +21,5 @@ urlpatterns = [
     path("settings", settings_page, name="settings_page"),
     path("stream/", stream_inference, name="stream"),
     path("debugg/", debugg, name="debugg"),
+    path("ip_camera_at_home/", ip_camera_at_home, name="ip_camera_at_home"),
 ]

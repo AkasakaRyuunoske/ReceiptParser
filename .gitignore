@@ -36,6 +36,7 @@ venv/
 .venv/
 .venv
 
+# Manual commit only
 *.csv
 *.index
 *.sqlite3
@@ -44,6 +45,13 @@ venv/
 *.jinja
 *.safetensors
 *.model
+
+# Cert & security related files
+certs/*.pem
+certs/*.key
+certs/*.crt
+certs/*.p12
+certs/*.pfx
 
 # Images
 *.png

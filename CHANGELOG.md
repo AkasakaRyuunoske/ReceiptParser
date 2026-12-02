@@ -1,3 +1,8 @@
+**0.12.6**
+- HTTP -> HTTPS
+- Added cert related file types to gitignore
+- Added HTTPS related to nginx, django and docker-compose configurations
+
 **0.12.5**
 - Fixed single item price display
 - Added IVA handling

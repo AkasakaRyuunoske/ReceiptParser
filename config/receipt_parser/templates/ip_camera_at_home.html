@@ -1,32 +1,54 @@
-<video id="camera" autoplay playsinline></video>
+<video id="camera"
+       autoplay
+       playsinline
+       muted>
+</video>
 
 <button onclick="startCamera()">
     Start camera
 </button>
 
 <script>
-  const video = document.getElementById("camera");
+    console.log("Secure context:", window.isSecureContext);
+    console.log("Media devices:", navigator.mediaDevices);
 
-  async function startCamera() {
-      try {
-          const stream = await navigator.mediaDevices.getUserMedia({
-              video: {
-                  facingMode: "environment",
-                  width: { ideal: 1920 },
-                  height: { ideal: 1080 },
-                  frameRate: { ideal: 15 }
-              },
-              audio: false
-          });
+    const video = document.getElementById("camera");
 
-          video.srcObject = stream;
+    async function startCamera() {
+        console.log("Start camera clicked");
 
-      } catch (error) {
-          console.error("Camera access failed:", error);
-      }
-  }
+        if (!navigator.mediaDevices) {
+            alert("navigator.mediaDevices is unavailable. Check HTTPS.");
+            return;
+        }
 
-  async function sendFrame() {
+        if (!navigator.mediaDevices.getUserMedia) {
+            alert("getUserMedia is not supported.");
+            return;
+        }
+
+        alert("Camera API is available!");
+
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({
+                video: {
+                    facingMode: "environment"
+                },
+                audio: false
+            });
+
+            const video = document.getElementById("camera");
+            video.srcObject = stream;
+
+            await video.play();
+
+        } catch (error) {
+            console.error("Camera error:", error);
+            alert(`${error.name}: ${error.message}`);
+        }
+    }
+
+    async function sendFrame() {
     const canvas = document.createElement("canvas");
 
     canvas.width = video.videoWidth;
@@ -48,7 +70,12 @@
         });
 
     }, "image/jpeg", 0.85);
-  }
+    }
 
-  setInterval(sendFrame, 500);
+    setInterval(sendFrame, 500);
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const button = document.getElementById("startCameraButton");
+        button.addEventListener("click", startCamera);
+    });
 </script>

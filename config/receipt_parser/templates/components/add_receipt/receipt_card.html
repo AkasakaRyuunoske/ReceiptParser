@@ -52,14 +52,7 @@
     <div class="items-section min-w-0">
 
         <!-- Desktop header -->
-        <div class="hidden
-                lg:grid
-                grid-cols-8
-                gap-2
-                items-center
-                text-sm
-                font-bold
-                mb-2">
+        <div class="hidden lg:grid grid-cols-8 gap-2 items-center text-sm font-bold mb-2">
 
             <span class="col-span-2">Item</span>
             <span class="col-span-2">Category</span>
@@ -76,251 +69,249 @@
 
             {% for rel in receipt.rel_receipt_id_fk.all %}
 
-            <div class="receipt-item-row
-                        item-row
-                        grid
-                        grid-cols-2
-                        lg:grid-cols-8
-                        gap-3
-                        p-3
-                        lg:p-0
-                        border
-                        lg:border-0
-                        border-zinc-700
-                        rounded
-                        mb-3
-                        min-w-0">
+                <div class="receipt-item-row
+                            item-row
+                            grid
+                            grid-cols-2
+                            lg:grid-cols-8
+                            gap-3
+                            p-3
+                            lg:p-0
+                            border
+                            lg:border-0
+                            border-zinc-700
+                            rounded
+                            mb-3
+                            min-w-0">
 
-                <!-- Item name -->
-                <div class="col-span-2 lg:col-span-2 min-w-0">
+                    <!-- Item name -->
+                    <div class="col-span-2 lg:col-span-2 min-w-0">
 
-                    <label class="block lg:hidden text-xs mb-1">
-                        Item
-                    </label>
+                        <label class="block lg:hidden text-xs mb-1">
+                            Item
+                        </label>
 
-                    <input type="text"
-                           class="w-full
-                                min-w-0
-                                bg-black
-                                font-mono"
-                           id="item_name_{{ rel.receipt_item_id }}"
-                           name="item_name_{{ rel.receipt_item_id }}"
-                           value="{{ rel.item_id_fk.item_name }}">
+                        <input type="text"
+                               class="w-full
+                                    min-w-0
+                                    bg-black
+                                    font-mono"
+                               id="item_name_{{ rel.receipt_item_id }}"
+                               name="item_name_{{ rel.receipt_item_id }}"
+                               value="{{ rel.item_id_fk.item_name }}">
+
+                    </div>
+
+
+                    <!-- Category -->
+                    <div class="col-span-2 lg:col-span-2 min-w-0">
+
+                        <label class="block lg:hidden text-xs mb-1">
+                            Category
+                        </label>
+
+                        <input type="text"
+                               class="
+                                    w-full
+                                    min-w-0
+                                    bg-black
+                                    font-mono"
+                               id="item_category_name_{{ rel.receipt_item_id }}"
+                               name="item_category_name_{{ rel.receipt_item_id }}"
+                               value="{{ rel.item_id_fk.category_id_fk.item_category_name }}">
+
+                    </div>
+
+
+                    <!-- IVA -->
+                    <div class="col-span-2 lg:col-span-1 min-w-0">
+
+                        <label class="block lg:hidden text-xs mb-1">
+                            IVA
+                        </label>
+
+                        <input type="number"
+                               class="
+                                    w-full
+                                    min-w-0
+                                    bg-black"
+                               id="item_iva_{{ rel.receipt_item_id }}"
+                               name="item_iva_{{ rel.receipt_item_id }}"
+                               value="{{ rel.item_id_fk.item_iva|default:'0' }}">
+                    </div>
+
+
+                    <!-- Quantity -->
+                    <div class="min-w-0">
+
+                        <label class="block lg:hidden text-xs mb-1">
+                            Qty
+                        </label>
+
+                        <input type="number"
+                               class="w-full min-w-0 bg-black"
+                               id="item_qty_{{ rel.receipt_item_id }}"
+                               name="item_qty_{{ rel.receipt_item_id }}"
+                               value="{{ rel.quantity }}">
+                    </div>
+
+
+                    <!-- Unit price -->
+                    <div class="min-w-0">
+
+                        <label class="block lg:hidden text-xs mb-1">
+                            UP
+                        </label>
+
+                        <input type="number"
+                               class="w-full min-w-0 bg-black"
+                               id="item_unit_price_{{ rel.receipt_item_id }}"
+                               step="0.01"
+                               min="0"
+                               max="100000"
+                               name="item_unit_price_{{ rel.receipt_item_id }}"
+                               value="{{ rel.price|floatformat:2 }}">
+                    </div>
+
+
+                    <!-- Total -->
+                    <div class="col-span-2 lg:col-span-1 min-w-0">
+
+                        <label class="block lg:hidden text-xs mb-1">
+                            Price
+                        </label>
+
+                        <input type="number"
+                               class="w-full min-w-0 bg-black"
+                               id="item_total_price_{{ rel.receipt_item_id }}"
+                               step="0.01"
+                               min="0"
+                               max="100000"
+                               name="item_total_price_{{ rel.receipt_item_id }}"
+                               readonly>
+
+                    </div>
 
                 </div>
-
-
-                <!-- Category -->
-                <div class="col-span-2 lg:col-span-2 min-w-0">
-
-                    <label class="block lg:hidden text-xs mb-1">
-                        Category
-                    </label>
-
-                    <input type="text"
-                           class="
-                                w-full
-                                min-w-0
-                                bg-black
-                                font-mono"
-                           id="item_category_name_{{ rel.receipt_item_id }}"
-                           name="item_category_name_{{ rel.receipt_item_id }}"
-                           value="{{ rel.item_id_fk.category_id_fk.item_category_name }}">
-
-                </div>
-
-
-                <!-- IVA -->
-                <div class="col-span-2 lg:col-span-1 min-w-0">
-
-                    <label class="block lg:hidden text-xs mb-1">
-                        IVA
-                    </label>
-
-                    <input type="number"
-                           class="
-                                w-full
-                                min-w-0
-                                bg-black"
-                           id="item_iva_{{ rel.receipt_item_id }}"
-                           name="item_iva_{{ rel.receipt_item_id }}"
-                           value="{{ rel.item_id_fk.item_iva|default:'0' }}">
-                </div>
-
-
-                <!-- Quantity -->
-                <div class="min-w-0">
-
-                    <label class="block lg:hidden text-xs mb-1">
-                        Qty
-                    </label>
-
-                    <input type="number"
-                           class="w-full min-w-0 bg-black"
-                           id="item_qty_{{ rel.receipt_item_id }}"
-                           name="item_qty_{{ rel.receipt_item_id }}"
-                           value="{{ rel.quantity }}">
-                </div>
-
-
-                <!-- Unit price -->
-                <div class="min-w-0">
-
-                    <label class="block lg:hidden text-xs mb-1">
-                        UP
-                    </label>
-
-                    <input type="number"
-                           class="w-full min-w-0 bg-black"
-                           id="item_unit_price_{{ rel.receipt_item_id }}"
-                           step="0.01"
-                           min="0"
-                           max="100000"
-                           name="item_unit_price_{{ rel.receipt_item_id }}"
-                           value="{{ rel.price|floatformat:2 }}">
-                </div>
-
-
-                <!-- Total -->
-                <div class="col-span-2 lg:col-span-1 min-w-0">
-
-                    <label class="block lg:hidden text-xs mb-1">
-                        Price
-                    </label>
-
-                    <input type="number"
-                           class="w-full min-w-0 bg-black"
-                           id="item_total_price_{{ rel.receipt_item_id }}"
-                           step="0.01"
-                           min="0"
-                           max="100000"
-                           name="item_total_price_{{ rel.receipt_item_id }}"
-                           readonly>
-
-                </div>
-
-            </div>
 
 
             {% empty %}
 
 
-            <!-- New item -->
-            <div class="receipt-item-row
-                        item-row
-                        grid
-                        grid-cols-2
-                        lg:grid-cols-8
-                        gap-3
-                        p-3
-                        border
-                        lg:border-0
-                        border-zinc-700
-                        rounded
-                        mb-3
-                        min-w-0">
+                <!-- New item -->
+                <div class="receipt-item-row
+                            item-row
+                            grid
+                            grid-cols-2
+                            lg:grid-cols-8
+                            gap-3
+                            p-3
+                            border
+                            lg:border-0
+                            border-zinc-700
+                            rounded
+                            mb-3
+                            min-w-0">
 
-                <!-- Item -->
-                <div class="col-span-2 lg:col-span-2 min-w-0">
+                    <!-- Item -->
+                    <div class="col-span-2 lg:col-span-2 min-w-0">
 
-                    <label class="block lg:hidden text-xs mb-1">
-                        Item
-                    </label>
+                        <label class="block lg:hidden text-xs mb-1">
+                            Item
+                        </label>
 
-                    <input type="text"
-                           class="w-full min-w-0 bg-black"
-                           id="item_name_new_1"
-                           name="item_name_new_1"
-                           value="New Item">
+                        <input type="text"
+                               class="w-full min-w-0 bg-black"
+                               id="item_name_new_1"
+                               name="item_name_new_1"
+                               value="New Item">
+                    </div>
+
+
+                    <!-- Category -->
+                    <div class="col-span-2 lg:col-span-2 min-w-0">
+
+                        <label class="block lg:hidden text-xs mb-1">
+                            Category
+                        </label>
+
+                        <input type="text"
+                               class="w-full min-w-0 bg-black"
+                               id="item_category_name_new_1"
+                               name="item_category_name_new_1"
+                               value="0">
+                    </div>
+
+
+                    <!-- IVA -->
+                    <div class="col-span-2 lg:col-span-1 min-w-0">
+
+                        <label class="block lg:hidden text-xs mb-1">
+                            IVA
+                        </label>
+
+                        <input type="number"
+                               class="w-full min-w-0 bg-black"
+                               id="item_iva_new_1"
+                               name="item_iva_new_1"
+                               value="0">
+                    </div>
+
+
+                    <!-- Quantity -->
+                    <div class="min-w-0">
+
+                        <label class="block lg:hidden text-xs mb-1">
+                            Qty
+                        </label>
+
+                        <input type="number"
+                               class="w-full min-w-0 bg-black"
+                               id="item_qty_new_1"
+                               name="item_qty_new_1"
+                               value="1">
+                    </div>
+
+
+                    <!-- Unit price -->
+                    <div class="min-w-0">
+
+                        <label class="block lg:hidden text-xs mb-1">
+                            UP
+                        </label>
+
+                        <input type="number"
+                               class="w-full min-w-0 bg-black"
+                               id="item_unit_price_new_1"
+                               step="0.01"
+                               min="0"
+                               max="100000"
+                               name="item_unit_price_new_1"
+                               value="0">
+
+                    </div>
+
+
+                    <!-- Total -->
+                    <div class="col-span-2 lg:col-span-1 min-w-0">
+
+                        <label class="block lg:hidden text-xs mb-1">
+                            Price
+                        </label>
+
+                        <input type="number"
+                               class="w-full min-w-0 bg-black"
+                               id="item_total_price_new_1"
+                               name="item_total_price_new_1"
+                               value="0"
+                               readonly>
+
+                    </div>
+
                 </div>
-
-
-                <!-- Category -->
-                <div class="col-span-2 lg:col-span-2 min-w-0">
-
-                    <label class="block lg:hidden text-xs mb-1">
-                        Category
-                    </label>
-
-                    <input type="text"
-                           class="w-full min-w-0 bg-black"
-                           id="item_category_name_new_1"
-                           name="item_category_name_new_1"
-                           value="0">
-                </div>
-
-
-                <!-- IVA -->
-                <div class="col-span-2 lg:col-span-1 min-w-0">
-
-                    <label class="block lg:hidden text-xs mb-1">
-                        IVA
-                    </label>
-
-                    <input type="number"
-                           class="w-full min-w-0 bg-black"
-                           id="item_iva_new_1"
-                           name="item_iva_new_1"
-                           value="0">
-                </div>
-
-
-                <!-- Quantity -->
-                <div class="min-w-0">
-
-                    <label class="block lg:hidden text-xs mb-1">
-                        Qty
-                    </label>
-
-                    <input type="number"
-                           class="w-full min-w-0 bg-black"
-                           id="item_qty_new_1"
-                           name="item_qty_new_1"
-                           value="1">
-                </div>
-
-
-                <!-- Unit price -->
-                <div class="min-w-0">
-
-                    <label class="block lg:hidden text-xs mb-1">
-                        UP
-                    </label>
-
-                    <input type="number"
-                           class="w-full min-w-0 bg-black"
-                           id="item_unit_price_new_1"
-                           step="0.01"
-                           min="0"
-                           max="100000"
-                           name="item_unit_price_new_1"
-                           value="0">
-
-                </div>
-
-
-                <!-- Total -->
-                <div class="col-span-2 lg:col-span-1 min-w-0">
-
-                    <label class="block lg:hidden text-xs mb-1">
-                        Price
-                    </label>
-
-                    <input type="number"
-                           class="w-full min-w-0 bg-black"
-                           id="item_total_price_new_1"
-                           name="item_total_price_new_1"
-                           value="0"
-                           readonly>
-
-                </div>
-
-            </div>
 
             {% endfor %}
-
         </div>
-
     </div>
 
 
@@ -346,9 +337,7 @@
                 gap-4">
 
             <div>
-                <strong>
-                    Grand Total
-                </strong>
+                <strong>Grand Total</strong>
 
                 <div>
                     <span id="grandTotalWrapper">-</span>
@@ -377,22 +366,15 @@
             </label>
 
             <textarea name="receipt_description"
-                      class="
-                    bg-black
-                    w-full
-                    min-h-32
-                    resize-y
-                    min-w-0">{{ receipt.receipt_description|default:'No notes' }}</textarea>
+                      class="bg-black w-full min-h-32 resize-y min-w-0">
+                {{ receipt.receipt_description|default:'No notes' }}
+            </textarea>
 
         </div>
 
 
         <!-- Payment method -->
-        <div class="flex
-                flex-col
-                sm:flex-row
-                sm:items-center
-                gap-2">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2">
 
             <label for="payment_method_id_fk">
                 Payment Method:
@@ -407,32 +389,30 @@
 
                 {% for payment_method in payment_methods %}
 
-                {% if receipt.payment_method_id_fk == payment_method %}
+                    {% if receipt.payment_method_id_fk == payment_method %}
 
-                <option value="{{ payment_method.payment_method_id }}" selected>
-                    {{ payment_method.payment_method_name }}
-                </option>
+                        <option value="{{ payment_method.payment_method_id }}" selected>
+                            {{ payment_method.payment_method_name }}
+                        </option>
 
-                {% else %}
+                    {% else %}
 
-                <option value="{{ payment_method.payment_method_id }}">
-                    {{ payment_method.payment_method_name }}
-                </option>
+                        <option value="{{ payment_method.payment_method_id }}">
+                            {{ payment_method.payment_method_name }}
+                        </option>
 
-                {% endif %}
+                    {% endif %}
 
-                {% empty %}
+                    {% empty %}
 
-                <option value="-1">
-                    N/A
-                </option>
+                        <option value="-1">
+                            N/A
+                        </option>
 
                 {% endfor %}
 
             </select>
-
         </div>
-
     </div>
 
 
@@ -449,39 +429,16 @@
 
         <button type="submit"
                 formaction="/receipts/add_full_receipt"
-                class="
-                border
-                border-white
-                text-white
-                px-4
-                py-2
-                hover:bg-white
-                hover:text-black
-                transition
-                w-full
-                sm:w-auto">
+                class="border border-white text-white px-4 py-2 hover:bg-white hover:text-black transition w-full sm:w-auto">
             Update Receipt
         </button>
 
-
         <button type="submit"
                 formaction="/receipts/load_receipt"
-                class="
-                border
-                border-white
-                text-white
-                px-4
-                py-2
-                hover:bg-white
-                hover:text-black
-                transition
-                w-full
-                sm:w-auto">
+                class="border border-white text-white px-4 py-2 hover:bg-white hover:text-black transition w-full sm:w-auto">
             Load Receipt
         </button>
-
     </div>
-
 </div>
 
 

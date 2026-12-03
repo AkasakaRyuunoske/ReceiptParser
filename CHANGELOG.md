@@ -1,3 +1,9 @@
+**0.12.7**
+- Added batch scanner placeholder page with remapped endpoints
+- Added message pop up for Ollama connection timeout
+- Various code cleaning 
+- fixed a 404 at receipts_storage
+
 **0.12.6**
 - HTTP -> HTTPS
 - Added cert related file types to gitignore

@@ -3,9 +3,7 @@
 <link rel="stylesheet" href="{% static 'custom_jsoneditor.css' %}">
 
 <div class="w-full min-w-0">
-
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-
         <div class="min-w-0 flex justify-center items-start">
             <img src="{{ image_path.url }}"
                 class="w-full max-w-md h-auto object-contain"
@@ -19,7 +17,6 @@
                 class="mt-2 max-h-48 overflow-auto break-words text-sm">
             </div>
         </div>
-
     </div>
 
 
@@ -31,9 +28,7 @@
     <div class="w-full space-y-4">
         <div class="min-w-0">
 
-            <span>
-                Image path:
-            </span>
+            <span>Image path:</span>
 
             <span id="fileName"
                 class="block sm:inline-block break-all">
@@ -43,72 +38,27 @@
         </div>
 
         <div
-            class="
-                flex
-                flex-col
-                sm:flex-row
-                sm:flex-wrap
-                items-stretch
-                sm:items-center
-                gap-3">
+            class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
 
             <button
                 id="uploadButton"
-                class="
-                    border
-                    border-white
-                    text-white
-                    px-4
-                    py-2
-                    hover:bg-white
-                    hover:text-black
-                    transition
-                    w-full
-                    sm:w-auto
-                "
-                type="button"
-            >
+                class="border border-white text-white px-4 py-2 hover:bg-white hover:text-black transition w-full sm:w-auto"
+                type="button">
                 Load Image
             </button>
 
-
             <button
                 type="button"
-                class="
-                    border
-                    border-white
-                    text-white
-                    px-4
-                    py-2
-                    hover:bg-white
-                    hover:text-black
-                    transition
-                    w-full
-                    sm:w-auto
-                "
-            >
+                class="border border-white text-white px-4 py-2 hover:bg-white hover:text-black transition w-full sm:w-auto">
                 Reinference
             </button>
 
-
-            <select
-                class="
-                    border
-                    border-white
-                    text-white
-                    bg-black
-                    px-4
-                    py-2
-                    w-full
-                    sm:w-auto
-                "
-            >
+            <select class="border border-white text-white bg-black px-4 py-2 w-full sm:w-auto">
                 <option>gemma4:e2b</option>
                 <option>gemma4:e4b</option>
                 <option>gemma4:e26b</option>
                 <option>gemma4:e31b</option>
             </select>
-
 
             <div class="flex items-center gap-2">
 
@@ -119,15 +69,10 @@
                 <input
                     type="checkbox"
                     name="doInferenceMirror"
-                    id="doInferenceMirror"
-                >
-
+                    id="doInferenceMirror">
             </div>
-
         </div>
-
     </div>
-
 </div>
 
 
@@ -157,27 +102,16 @@ const uploadButton = document.getElementById("uploadButton");
 const fileName = document.getElementById("fileName");
 const loadImageForm = document.getElementById("loadImageForm");
 
-const doInferenceMirrorCheckbox =
-    document.getElementById("doInferenceMirror");
+const doInferenceMirrorCheckbox = document.getElementById("doInferenceMirror");
 
-const doInferenceCheckbox =
-    document.getElementById("doInference");
-
+const doInferenceCheckbox = document.getElementById("doInference");
 
 doInferenceMirrorCheckbox.addEventListener("click", () => {
-
-    doInferenceCheckbox.checked =
-        doInferenceMirrorCheckbox.checked;
-
+    doInferenceCheckbox.checked = doInferenceMirrorCheckbox.checked;
 });
 
 
-uploadButton.addEventListener("click", () => {
-
-    fileInput.click();
-
-});
-
+uploadButton.addEventListener("click", () => { fileInput.click() });
 
 fileInput.addEventListener("change", () => {
 
@@ -201,7 +135,6 @@ fileInput.addEventListener("change", () => {
 });
 </script>
 
-
 <script>
 function getRandomVisibleColor() {
 
@@ -221,13 +154,11 @@ function getRandomVisibleColor() {
     }
 
     const toHex = (c) => {
-
         let hex = c.toString(16);
 
         return hex.length === 1
             ? "0" + hex
             : hex;
-
     };
 
     return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
@@ -235,25 +166,17 @@ function getRandomVisibleColor() {
 
 
 function startStream() {
-
-    const evtSource =
-        new EventSource("/stream/");
-
-    console.log("Starting Stream");
+    const evtSource = new EventSource("/stream/");
+//    console.log("Starting Stream");
 
     let output = "";
 
     evtSource.onmessage = function(event) {
-
-        console.log(event.data);
-
         output += event.data;
 
-        const streamContainer =
-            document.getElementById("stream-container");
+        const streamContainer = document.getElementById("stream-container");
 
-        const loadingIndicator =
-            document.getElementById("LoadingIndicator");
+        const loadingIndicator = document.getElementById("LoadingIndicator");
 
         if (streamContainer) {
             streamContainer.innerText = output;
@@ -263,7 +186,6 @@ function startStream() {
             loadingIndicator.style.color =
                 getRandomVisibleColor();
         }
-
     };
 
 
@@ -279,8 +201,6 @@ function startStream() {
         console.log("Error streaming");
 
         evtSource.close();
-
     };
-
 }
 </script>

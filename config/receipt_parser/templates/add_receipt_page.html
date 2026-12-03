@@ -39,13 +39,9 @@
 
 
     <!-- Main receipt form -->
-    <form
-        class="w-full"
-        id="addReceiptForm"
-        method="POST"
-        enctype="multipart/form-data"
-        action="add_receipt/upload_input_image"
-    >
+    <form class="w-full" id="addReceiptForm"
+        method="POST" enctype="multipart/form-data"
+        action="add_receipt/upload_input_image" >
         {% csrf_token %}
 
         {{ form.as_p }}
@@ -74,6 +70,64 @@
 
     </form>
 
+    {% if messages %}
+        <div id="message-modal"
+             class="fixed inset-0 z-[90] flex items-center justify-center bg-black/70 p-4"
+             role="presentation">
+
+            <div class="w-full max-w-md rounded-lg border border-zinc-600 bg-zinc-900 p-6 shadow-2xl"
+                 role="alertdialog"
+                 aria-modal="true"
+                 aria-labelledby="message-modal-title"
+                 aria-describedby="message-modal-content">
+
+                <div class="flex items-center gap-3 mb-5">
+                    <h2 id="message-modal-title" class="text-xl font-semibold text-white text-red-500 underline">Error</h2>
+                </div>
+
+                <div id="message-modal-content" class="text-zinc-300 mb-8 space-y-2">
+                    {% for message in messages %}
+                        <p style="font-family: 'JetBrains Mono Variable', monospace;">{{ message }}</p>
+                    {% endfor %}
+                </div>
+
+                <div class="flex justify-center">
+                    <button type="button"
+                            id="message-modal-ok"
+                            class="min-w-28 rounded-md border border-zinc-500 bg-zinc-700 px-6 py-2 text-white hover:bg-zinc-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        OK
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    {% endif %}
+
 </main>
 
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const modal = document.getElementById("message-modal");
+        const okButton = document.getElementById("message-modal-ok");
+
+        if (!modal || !okButton) {
+            return;
+        }
+
+        okButton.focus();
+
+        function closeModal() {
+            modal.remove();
+        }
+
+        okButton.addEventListener("click", closeModal);
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && document.getElementById("message-modal")) {
+                closeModal();
+            }
+        });
+    });
+</script>
 {% endblock %}

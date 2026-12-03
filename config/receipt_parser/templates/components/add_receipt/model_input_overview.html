@@ -57,20 +57,18 @@
                 <option>gemma4:e31b</option>
             </select>
 
-            <div class="flex items-center gap-2">
+            <button
+                class="border border-white text-white px-4 py-2 hover:bg-white hover:text-black transition w-full sm:w-auto"
+                type="button">
+                <a href="/batch_scanner">Batch Scanner</a>
+            </button>
 
+            <div class="flex items-center gap-2">
                 <label for="doInferenceMirror">
                     Inference?
                 </label>
 
-                <input
-                    type="checkbox"
-                    name="doInferenceMirror"
-                    id="doInferenceMirror">
-            </div>
-
-            <div class="flex items-center gap-2">
-                <a href="/batch_scanner">Batch Scanner</a>
+                <input type="checkbox" name="doInferenceMirror" id="doInferenceMirror">
             </div>
         </div>
     </div>

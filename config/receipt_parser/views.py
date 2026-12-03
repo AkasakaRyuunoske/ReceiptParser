@@ -7,6 +7,7 @@ import re
 
 import boto3
 import requests
+from django.contrib import messages
 from django.core.exceptions import ObjectDoesNotExist
 from django.db import transaction
 from django.db.models import QuerySet
@@ -19,6 +20,7 @@ from receipt_parser.models import ReceiptImageView, StoreNames, Stores, PaymentM
     ReceiptResources, Receipt, ReceiptItems, ItemCategories, Items
 from .forms import ReceiptForm
 from .services.receipts.receipts_service import ReceiptService
+from requests.exceptions import ConnectionError
 
 load_dotenv()
 logger = logging.getLogger(__name__)
@@ -247,11 +249,16 @@ def upload_input_image(request):
         input_image_file_name = ReceiptImageView.objects.last().image.url
 
         if do_inference == "off":
-            inference_response = inference_model()
-            insert_inference_response(inference_response)
+            try:
+                inference_response = inference_model()
+                insert_inference_response(inference_response)
 
-            receipt_resource = ReceiptResources(original_image_path=input_image_file_name,
-                                                raw_text_json=inference_response)
+                receipt_resource = ReceiptResources(original_image_path=input_image_file_name,
+                                                    raw_text_json=inference_response)
+            except ConnectionError:
+                messages.error(request, "Connection to Ollama timeout out. Inference was not performed. "
+                                        "Make sure Ollama service is running and is reachable")
+                return redirect("/receipts/add_receipt")
         else:
             receipt_resource = receipt_resource = ReceiptResources(
                 original_image_path=input_image_file_name,

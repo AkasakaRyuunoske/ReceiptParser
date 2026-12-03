@@ -80,7 +80,7 @@ def receipts_page(request):
 
 
 def receipts_storage(request):
-    return render(request, 'receipts_storage.html',
+    return render(request, 'receipts.html',
                   context={
                       "receipts": Receipt.objects.all(),
                       "page_name": "receipts.storage",
@@ -400,7 +400,7 @@ def load_receipt(request):
                                                                  "payment_methods": payment_methods,
                                                                  })
 
-def ip_camera_at_home(request):
-    logger.info("ip_camera_at_home 👀...")
+def batch_scanner(request):
+    # logger.info("batch_scanner_page visited...")
 
-    return render(request, 'ip_camera_at_home.html')
+    return render(request, 'batch_scanner_page.html')

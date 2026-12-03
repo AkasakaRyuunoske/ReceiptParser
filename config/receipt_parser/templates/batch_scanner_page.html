@@ -1,8 +1,17 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Receipt Parser - Add Receipt{% endblock %}
+
+{% block content %}
+
 <video id="camera"
        autoplay
        playsinline
        muted>
 </video>
+
+<h1>Coming soon...</h1>
 
 <button onclick="startCamera()">
     Start camera
@@ -79,3 +88,5 @@
         button.addEventListener("click", startCamera);
     });
 </script>
+
+{% endblock %}

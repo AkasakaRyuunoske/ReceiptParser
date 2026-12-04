@@ -16,7 +16,7 @@
     <br>
 
     <main style="font-family: 'JetBrains Mono Variable', monospace;">
-        <div class="grid grid-cols-3">
+        <div class="grid grid-cols-3 text-white">
             {% for store in stores_list %}
                 <div style="text-align: center" onclick="openStoresModal({{ store.store_id }})" >
                     <span>{{ store.store_name_id_fk.store_name }}</span>

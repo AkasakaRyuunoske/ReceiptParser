@@ -1,63 +1,173 @@
+
 {% extends "base.html" %}
 {% load static %}
 
 {% block title %}Receipt Parser - Receipts{% endblock %}
 
 {% block content %}
-<h1 class='hero glitch layers' data-text='Registered Receipts'>Registered Receipts</h1>
+<main class="w-full px-4 sm:px-6 lg:px-8">
 
-<main>
-    <div style="overflow: auto; height: 50rem; padding-top:3rem;">
-      {% for receipt in receipts %}
-          <div style="border:1px solid #ccc; padding:1rem; margin-bottom:1rem; border-radius:8px;">
+    <div id="receipts_storage_container"
+         class="h-[50rem] pt-4 sm:pt-6">
 
-              <h3>
-                  {{ receipt.store_id_fk.store_name_id_fk.store_name }}
-              </h3>
+        <div class="relative flex items-center justify-center mb-8 min-h-16">
 
-              <p>
-                  {{ receipt.store_id_fk.address }}
-                  <br>
-                  {{ receipt.store_id_fk.city }}
-              </p>
+            <button onclick="toggleReadableFont()"
+                    class="absolute left-0 flex items-center justify-center text-white hover:text-gray-300 transition"
+                    title="Toggle readable font"
+                    type="button">
 
-              <p>
-                  <strong>Receipt Reference:</strong> {{ receipt.receipt_reference }}
-                  <br>
-                  <strong>Receipt Datetime:</strong> {{ receipt.receipt_datetime }}
-                  <strong>Receipt Insert Datetime:</strong> {{ receipt.receipt_datetime }}
-                  <br>
-                  <strong>Payment Method:</strong> {{ receipt.payment_method_id_fk.payment_method_name }}
-              </p>
+                <img
+                    id="to_readable_font_button_icon"
+                    src="{% static 'icons/to_readable_font_button_icon.svg' %}"
+                    class="w-10 h-10"
+                    alt="Toggle readable font icon">
 
-              <h4>Items</h4>
-              <ul>
-                  {% for rel in receipt.rel_receipt_id_fk.all %}
-                      <li>
-                          {{ rel.item_id_fk.item_name }}
-                          (€{{ rel.item_id_fk.price }})
-                          <small>
-                              [{{ rel.item_id_fk.category_id_fk.item_category_name }}]
-                          </small>
-                      </li>
-                  {% empty %}
-                      <li>There are no receipts yet</li>
-                  {% endfor %}
-              </ul>
+                <img
+                    id="back_to_unreadable_font_button_icon"
+                    src="{% static 'icons/back_to_unreadable_font_button_icon.svg' %}"
+                    class="w-10 h-10 hidden"
+                    alt="Revert to unreadable font icon">
+            </button>
 
-              <details>
-                  <summary>Raw Inference Data</summary>
-                  <pre style="white-space: pre-wrap;">
-                      {{ receipt.receipt_resource_id_fk.raw_text_json }}
-                  </pre>
-                  <pre style="white-space: pre-wrap;">
-                      {{ receipt.receipt_resource_id_fk.original_image_path }}
-                      <img src="{{ receipt.receipt_resource_id_fk.original_image_path.url }}" style="width: 20rem;"/>
-                  </pre>
-              </details>
+            <h1 class="hero glitch layers text-center text-xl sm:text-2xl md:text-3xl"
+                data-text="Registered Receipts">
+                Registered Receipts
+            </h1>
 
-          </div>
-      {% endfor %}
+        </div>
+
+        <div class="flex flex-col gap-4">
+
+            {% for receipt in receipts %}
+
+                <div class="border border-zinc-600 bg-zinc-900/80 p-4 sm:p-6 rounded-lg shadow-md text-white">
+
+                    <h3 class="text-xl font-bold mb-2">
+                        {{ receipt.store_id_fk.store_name_id_fk.store_name }}
+                    </h3>
+
+                    <p class="text-zinc-400 mb-4">
+                        {{ receipt.store_id_fk.address }}
+                        <br>
+                        {{ receipt.store_id_fk.city }}
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 mb-4">
+
+                        <p>
+                            <strong>Receipt Reference:</strong>
+                            {{ receipt.receipt_reference }}
+                        </p>
+
+                        <p>
+                            <strong>Receipt Datetime:</strong>
+                            {{ receipt.receipt_datetime }}
+                        </p>
+
+                        <p>
+                            <strong>Receipt Insert Datetime:</strong>
+                            {{ receipt.receipt_insert_datetime }}
+                        </p>
+
+                        <p>
+                            <strong>Payment Method:</strong>
+                            {{ receipt.payment_method_id_fk.payment_method_name }}
+                        </p>
+
+                    </div>
+
+                    <h4 class="text-lg font-semibold mb-2">Items</h4>
+
+                    <ul class="list-disc list-inside space-y-1 mb-4">
+
+                        {% for rel in receipt.rel_receipt_id_fk.all %}
+
+                            <li>
+                                {{ rel.item_id_fk.item_name }}
+                                (€{{ rel.price }})
+
+                                <small class="text-zinc-400">
+                                    [{{ rel.item_id_fk.category_id_fk.item_category_name }}]
+                                </small>
+                            </li>
+
+                        {% empty %}
+
+                            <li class="text-zinc-400">
+                                There are no items associated with this receipt.
+                            </li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                    <details class="border-t border-zinc-700 pt-3">
+
+                        <summary class="cursor-pointer hover:text-zinc-300 transition">
+                            Raw Inference Data
+                        </summary>
+
+                        <div class="mt-4 space-y-4">
+
+                            <pre class="whitespace-pre-wrap break-words overflow-x-auto text-sm bg-black/30 rounded-md p-3">{{ receipt.receipt_resource_id_fk.raw_text_json }}</pre>
+
+                            <div>
+                                <p class="text-sm text-zinc-400 mb-2">
+                                    Original Image:
+                                    {{ receipt.receipt_resource_id_fk.original_image_path }}
+                                </p>
+
+                                <img
+                                    src="{{ receipt.receipt_resource_id_fk.original_image_path.url }}"
+                                    class="w-full max-w-xs rounded-md border border-zinc-700"
+                                    alt="Original receipt image">
+                            </div>
+
+                        </div>
+
+                    </details>
+
+                </div>
+
+            {% empty %}
+
+                <div class="text-center text-zinc-400 py-12">
+                    No receipts have been registered yet.
+                </div>
+
+            {% endfor %}
+
+        </div>
+
     </div>
+
 </main>
+
+<script>
+function toggleReadableFont() {
+    const container = document.getElementById("receipts_storage_container");
+
+    const readableIcon = document.getElementById("to_readable_font_button_icon");
+    const unreadableIcon = document.getElementById("back_to_unreadable_font_button_icon");
+
+    const isReadable = container.dataset.fontMode === "readable";
+
+    if (isReadable) {
+        container.style.fontFamily = "'OldEnglishTextMT'";
+        container.dataset.fontMode = "unreadable";
+
+        readableIcon.classList.remove("hidden");
+        unreadableIcon.classList.add("hidden");
+
+    } else {
+        container.style.fontFamily = "'JetBrains Mono Variable', monospace";
+        container.dataset.fontMode = "readable";
+
+        readableIcon.classList.add("hidden");
+        unreadableIcon.classList.remove("hidden");
+    }
+}
+</script>
+
 {% endblock %}

@@ -257,7 +257,7 @@ def upload_input_image(request):
                                                     raw_text_json=inference_response)
             except ConnectionError:
                 messages.error(request, "Connection to Ollama timeout out. Inference was not performed. "
-                                        "Make sure Ollama service is running and is reachable")
+                                        "Make sure Ollama service is running and is reachable. ")
                 return redirect("/receipts/add_receipt")
         else:
             receipt_resource = receipt_resource = ReceiptResources(

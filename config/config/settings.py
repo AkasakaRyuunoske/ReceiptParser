@@ -49,6 +49,13 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django_extensions',
+
+    # Non django apps
+    "rest_framework",
+    "drf_spectacular",
+    "djo",
+
+    # Handcrafted Disasters
     'receipt_parser',
 ]
 
@@ -115,6 +122,32 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+# API Documentation related stuff
+REST_FRAMEWORK = {
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+}
+
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Receipt Parser API",
+    "DESCRIPTION": "API documentation for ReceiptParser.",
+    "VERSION": "1.0.0",
+    "SERVE_INCLUDE_SCHEMA": False,
+    "SWAGGER_UI_DIST": "SIDECAR",
+    "SWAGGER_UI_FAVICON_HREF": "SIDECAR",
+    "REDOC_DIST": "SIDECAR",
+}
+
+# Views/HTMX endpoints
+DJO = {
+    "TITLE": "ReceiptParser API",
+    "VERSION": "0.11.7",
+    "DESCRIPTION": "API documentation for ReceiptParser.",
+
+    "DOCS_URL": "/docs",
+    "OPENAPI_URL": "/openapi.json",
+
+    "SWAGGER_CSS_URL": "/static/custom-swagger-ui/swagger-rp-ui.css",
+}
 
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/

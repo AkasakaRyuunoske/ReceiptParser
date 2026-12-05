@@ -30,6 +30,18 @@ def products_catalog_page(request):
 
 
 def get_store_data_and_associated_products(request, store_id):
+    """
+    Retrieve store information and associated products.
+
+    Returns the store details, receipt count, and a list
+    of products associated with the selected store.
+
+    Parameters:
+        store_id: Primary key of the requested store.
+
+    Returns:
+        HTML fragment containing store information and products.
+    """
     store: Stores = Stores.objects.annotate(
         receipt_count=Count(
             "rel_stores_id_fk",

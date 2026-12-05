@@ -1,3 +1,10 @@
+**0.12.8**
+- Fixed receipt storage page layout
+- Added all receipts DRF API endpoint
+- Added DRF API documentation
+- Added DJO documentation for all existing django view endpoints
+- Added custom swagger css
+
 **0.12.7**
 - Added batch scanner placeholder page with remapped endpoints
 - Added message pop up for Ollama connection timeout

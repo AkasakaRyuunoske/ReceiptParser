@@ -1,5 +1,6 @@
 from django.urls import path
 
+from api_views import ReceiptListAPIView
 from .view.dashboard import dashboard_page, receipts_for_day
 from .view.products_catalog import products_catalog_page, get_store_data_and_associated_products, get_product_overview
 from .views import stream_inference, debugg, add_receipt_page, receipts_page, receipts_storage, \
@@ -22,4 +23,7 @@ urlpatterns = [
     path("stream/", stream_inference, name="stream"),
     path("debugg/", debugg, name="debugg"),
     path("batch_scanner/", batch_scanner, name="batch_scanner"),
+
+    # Documentation
+    path("api/receipts/", ReceiptListAPIView.as_view(), name="api-receipts",),
 ]

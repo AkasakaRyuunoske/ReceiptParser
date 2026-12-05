@@ -52,3 +52,6 @@ pylint-plugin-utils==0.9.0
 psycopg2-binary==2.9.10
 boto3==1.43.109
 botocore==1.43.109
+drf-spectacular==0.30.0
+djangorestframework==3.17.1
+djo==0.2.3

@@ -4,7 +4,8 @@ from django.shortcuts import render
 from dotenv import load_dotenv
 
 from receipt_parser.models import Receipt
-from receipt_parser.services.receipts.dashboard_services import get_store_spending_pie_data, get_category_spending_pie_data, \
+from receipt_parser.services.receipts.dashboard_services import get_store_spending_pie_data, \
+    get_category_spending_pie_data, \
     get_item_spending_pie_chart, get_per_month_spending_pie_chart, get_this_week_spending_bar_chart, \
     get_calendar_spending_data, get_date_ranges_for_calendar_chart
 
@@ -13,6 +14,18 @@ logger = logging.getLogger(__name__)
 
 
 def dashboard_page(request):
+    """
+    Retrieve and aggregate spending data per time periods.
+
+    Returns spending for periods of Week, Month and Years derived from registered receipts.
+    Period of years is inferred using oldest and newest receipts dates.
+
+    Parameters:
+            None
+
+    Returns:
+        HTML template with all necessary data to plot graphs and create calendar lookups
+    """
     # Dashboard charts aggregation data
     store_spending_data = get_store_spending_pie_data()
     pie_data = get_category_spending_pie_data()
@@ -44,6 +57,15 @@ def dashboard_page(request):
 
 
 def receipts_for_day(request, day):
+    """
+    Returns all related receipts for a specified day
+
+    Parameters:
+            day: Date in format dd/MM/yyyy
+
+    Returns:
+        HTML fragment needed to for a calendar look up modal
+    """
     receipts = (
         Receipt.objects
         .filter(receipt_datetime__date=day)

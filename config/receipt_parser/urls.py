@@ -7,23 +7,36 @@ from .views import stream_inference, debugg, add_receipt_page, receipts_page, re
     settings_page, upload_input_image, create_receipt, load_receipt, batch_scanner
 
 urlpatterns = [
+    # Home
     path("", dashboard_page, name="home"),
-    path("receipts", receipts_page, name="receipts_page"),
+
+    # Dashboard
     path("dashboard", dashboard_page, name="dashboard_page"),
+
+    # Receipts
+    path("receipts", receipts_page, name="receipts_page"),
     path("receipts/day/<str:day>/", receipts_for_day, name="receipts_for_day"),
     path("receipts/add_receipt", add_receipt_page, name="add_receipt_page"),
     path("receipts/load_receipt", load_receipt, name="load_receipt"),
     path("receipts/add_receipt/upload_input_image", upload_input_image, name="upload_input_image"),
     path("receipts/add_full_receipt", create_receipt, name="create_receipt"),
+
+    # Receipts Storage
     path("receipts/storage", receipts_storage, name="receipts_storage"),
+
+    # Product Catalog
     path("products_catalog", products_catalog_page, name="products_catalog_page"),
     path("products_catalog/stores/<str:store_id>/", get_store_data_and_associated_products, name="get_store_data_and_associated_products"),
     path("products_catalog/products/<str:product_id>/", get_product_overview, name="get_product_overview"),
+
+    # Settings
     path("settings", settings_page, name="settings_page"),
+
+    # Miscellaneous
     path("stream/", stream_inference, name="stream"),
     path("debugg/", debugg, name="debugg"),
     path("batch_scanner/", batch_scanner, name="batch_scanner"),
 
-    # Documentation
+    # API
     path("api/receipts/", ReceiptListAPIView.as_view(), name="api-receipts",),
 ]

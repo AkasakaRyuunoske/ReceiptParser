@@ -3,8 +3,10 @@ from django.urls import path
 from api_views import ReceiptListAPIView
 from .view.dashboard import dashboard_page, receipts_for_day
 from .view.products_catalog import products_catalog_page, get_store_data_and_associated_products, get_product_overview
-from .views import stream_inference, debugg, add_receipt_page, receipts_page, receipts_storage, \
-    settings_page, upload_input_image, create_receipt, load_receipt, batch_scanner
+from .view.receipts.add_receipt import stream_inference, debugg, add_receipt_page, \
+    upload_input_image, create_receipt, load_receipt, batch_scanner
+from .view.receipts.receipts_storage import receipts_page, receipts_storage
+from .view.settings import settings_page
 
 urlpatterns = [
     # Home
@@ -26,7 +28,8 @@ urlpatterns = [
 
     # Product Catalog
     path("products_catalog", products_catalog_page, name="products_catalog_page"),
-    path("products_catalog/stores/<str:store_id>/", get_store_data_and_associated_products, name="get_store_data_and_associated_products"),
+    path("products_catalog/stores/<str:store_id>/", get_store_data_and_associated_products,
+         name="get_store_data_and_associated_products"),
     path("products_catalog/products/<str:product_id>/", get_product_overview, name="get_product_overview"),
 
     # Settings
@@ -38,5 +41,5 @@ urlpatterns = [
     path("batch_scanner/", batch_scanner, name="batch_scanner"),
 
     # API
-    path("api/receipts/", ReceiptListAPIView.as_view(), name="api-receipts",),
+    path("api/receipts/", ReceiptListAPIView.as_view(), name="api-receipts", ),
 ]

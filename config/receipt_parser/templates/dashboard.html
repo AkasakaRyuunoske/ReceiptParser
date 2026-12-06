@@ -664,21 +664,21 @@ document.addEventListener(
     }
 );
 
-    function toggleReadableFont(){
-        const product_overview_modal_container = document.getElementById("product-overview-modal");
-        const to_readable_font_button_icon = document.getElementById("to_readable_font_button_icon");
-        const back_to_unreadable_font_button_icon = document.getElementById("back_to_unreadable_font_button_icon");
+function toggleReadableFont(){
+    const receipt_modal = document.getElementById("receipt-modal");
+    const to_readable_font_button_icon = document.getElementById("to_readable_font_button_icon");
+    const back_to_unreadable_font_button_icon = document.getElementById("back_to_unreadable_font_button_icon");
 
-        if(product_overview_modal_container.style["fontFamily"].includes("JetBrains")){
-            product_overview_modal_container.style = "font-family: 'OldEnglishTextMT'";
-            to_readable_font_button_icon.classList.remove('hidden');
-            back_to_unreadable_font_button_icon.classList.add('hidden');
-        } else{
-            product_overview_modal_container.style = "font-family: 'JetBrains Mono Variable', monospace;";
-            to_readable_font_button_icon.classList.add('hidden');
-            back_to_unreadable_font_button_icon.classList.remove('hidden');
-        }
+    if(receipt_modal.style["fontFamily"].includes("JetBrains")){
+        receipt_modal.style = "font-family: 'OldEnglishTextMT'";
+        to_readable_font_button_icon.classList.remove('hidden');
+        back_to_unreadable_font_button_icon.classList.add('hidden');
+    } else{
+        receipt_modal.style = "font-family: 'JetBrains Mono Variable', monospace;";
+        to_readable_font_button_icon.classList.add('hidden');
+        back_to_unreadable_font_button_icon.classList.remove('hidden');
     }
+}
 
 </script>
 

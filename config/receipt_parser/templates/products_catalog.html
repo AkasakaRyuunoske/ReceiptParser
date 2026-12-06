@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Receipt Parser - Add Receipt{% endblock %}
+{% block title %}Receipt Parser - Products Catalog{% endblock %}
 
 {% block content %}
 <link rel="stylesheet" href="{% static 'product_overview.css' %}">
@@ -49,7 +49,7 @@
         </div>
 
         <div id="store-modal"
-             class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50" onclick="closeStoreModal()">
+             class="fixed inset-0 bg-black/70 hidden items-center justify-center z-10" onclick="closeStoreModal()">
 
             <div class="bg-zinc-900 border border-zinc-700 w-3/4 max-w-4xl rounded-lg p-6 relative"
                  onclick="event.stopPropagation()"
@@ -67,40 +67,58 @@
         </div>
     </main>
 
-        <div id="product-overview-modal"
-             class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50">
+    <div id="product-overview-modal"
+         class="fixed inset-0 bg-black/70 hidden items-center justify-center z-20">
 
-            <div class="bg-zinc-900 border border-zinc-700 w-3/4 max-w-4xl rounded-lg p-6 relative"
-                 onclick="event.stopPropagation()"
-                 style="overflow: auto; max-width: 50rem; max-height: 45rem;">
+        <div class="bg-zinc-900 border border-zinc-700 w-3/4 max-w-4xl rounded-lg p-6 relative"
+             onclick="event.stopPropagation()"
+             style="overflow: auto; max-width: 50rem; max-height: 45rem;">
 
-                <div class="grid grid-cols-2 absolute top-3 right-3 text-white text-xl">
-                    <button onclick="toggleReadableFont()"
-                            class="text-white hover:text-gray-300 transition"
-                            title="Toggle readable font">
-                        <img
-                            id="to_readable_font_button_icon"
-                            src="{% static 'icons/to_readable_font_button_icon.svg' %}"
-                            class="w-10 h-10"
-                            alt="Toggle readable font icon">
-                        <img
-                            id="back_to_unreadable_font_button_icon"
-                            src="{% static 'icons/back_to_unreadable_font_button_icon.svg' %}"
-                            class="w-10 h-10 hidden"
-                            alt="Revert to unreadable font icon">
-                    </button>
+            <div class="grid grid-cols-2 absolute top-3 right-3 text-white text-xl">
+                <button onclick="toggleReadableFont()"
+                        class="text-white hover:text-gray-300 transition"
+                        title="Toggle readable font">
+                    <img
+                        id="to_readable_font_button_icon"
+                        src="{% static 'icons/to_readable_font_button_icon.svg' %}"
+                        class="w-10 h-10"
+                        alt="Toggle readable font icon">
+                    <img
+                        id="back_to_unreadable_font_button_icon"
+                        src="{% static 'icons/back_to_unreadable_font_button_icon.svg' %}"
+                        class="w-10 h-10 hidden"
+                        alt="Revert to unreadable font icon">
+                </button>
 
-                    <button onclick="closeProductOverviewModal()"
-                        class="text-white hover:text-gray-300 transition">
-                        ✕
-                    </button>
-                </div>
+                <button onclick="closeProductOverviewModal()"
+                    class="text-white hover:text-gray-300 transition">
+                    ✕
+                </button>
+            </div>
 
-                <div id="modal-product-overview-content" class="text-white">
-                    Loading...
-                </div>
+            <div id="modal-product-overview-content" class="text-white">
+                Loading...
             </div>
         </div>
+    </div>
+
+    <div id="calendar-lookup-modal"
+         class="fixed inset-0 bg-black/70 hidden items-center justify-center z-30" onclick="closeCalendarLookupModal()">
+
+        <div class="bg-zinc-900 border border-zinc-700 w-3/4 max-w-4xl rounded-lg p-6 relative"
+             onclick="event.stopPropagation()"
+             style="overflow: auto; max-width: 70rem; max-height: 45rem;">
+
+            <button onclick="closeCalendarLookupModal()"
+                    class="absolute top-3 right-3 text-white text-xl">
+                ✕
+            </button>
+
+            <div id="calendar-lookup-modal-content" class="text-white">
+                Loading...
+            </div>
+        </div>
+    </div>
 <script>
     function toggleReadableFont(){
         const product_overview_modal_container = document.getElementById("product-overview-modal");
@@ -163,5 +181,11 @@
         modalContainer.classList.remove('flex');
     }
 
+    function closeCalendarLookupModal() {
+        let modalContainer = document.getElementById("calendar-lookup-modal");
+
+        modalContainer.classList.add('hidden');
+        modalContainer.classList.remove('flex');
+    }
 </script>
 {% endblock %}

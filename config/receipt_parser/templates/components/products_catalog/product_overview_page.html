@@ -204,13 +204,13 @@
 
             const day = params.value[0];
 
-            const receiptModal =
-                document.getElementById("receipt-modal");
+            const calendar_lookup_modal =
+                document.getElementById("calendar-lookup-modal");
 
-            if (receiptModal) {
+            if (calendar_lookup_modal) {
 
-                receiptModal.classList.remove("hidden");
-                receiptModal.classList.add("flex");
+                calendar_lookup_modal.classList.remove("hidden");
+                calendar_lookup_modal.classList.add("flex");
 
             }
 
@@ -218,7 +218,7 @@
             htmx.ajax(
                 "GET",
                 `/receipts/day/${day}/`,
-                "#modal-content"
+                "#calendar-lookup-modal-content"
             );
 
         });

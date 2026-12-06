@@ -7,6 +7,14 @@ from receipt_parser.services.receipts.dashboard_services import get_date_ranges_
 
 
 def products_catalog_page(request):
+    """
+    Retrieve all registered stores, with count of related receipts for each store.
+
+    Parameters:
+
+    Returns:
+        HTML template containing all registered stores
+    """
     store_names_list: list[StoreNames]
     stores_list: list[Stores]
 
@@ -85,6 +93,23 @@ def get_store_data_and_associated_products(request, store_id):
 
 
 def get_product_overview(request, product_id):
+    """
+    Retrieve detailed overview of a specific item.
+
+    Returns data needed for product overview modal.
+    Returned data contains:
+        - Number of times this specific item appeared in receipts.
+        - Dates of receipts in which this specific item appeared used by
+        intractable calendar (simillar to the one in dashboard page).
+
+    This data is used by product overview modal.
+
+    Parameters:
+        product_id: Item's primary key
+
+    Returns:
+        HTML fragment containing store information and products.
+    """
     related_item = (
         Items.objects
         .annotate(

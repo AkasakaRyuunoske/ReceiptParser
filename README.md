@@ -3,8 +3,8 @@
 
 
 ## Navigation
-1. <a href="#current-features">Current Features </a>
-2. <a href="#how-it-looks">How it looks? </a>
+1. <a href="#how-it-looks">How it looks? </a>
+2. <a href="#current-features">Current Features </a>
 3. <a href="#set-up-windows">Set up (Windows) </a>
 4. <a href="#set-up-linux">Set up (Linux) </a>
 

@@ -1,6 +1,6 @@
 from django.urls import path
 
-from api_views import ReceiptListAPIView
+from .api_views import ReceiptListAPIView
 from .view.dashboard import dashboard_page, receipts_for_day
 from .view.products_catalog import products_catalog_page, get_store_data_and_associated_products, get_product_overview
 from .view.receipts.add_receipt import stream_inference, debugg, add_receipt_page, \

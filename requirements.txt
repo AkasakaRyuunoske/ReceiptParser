@@ -3,7 +3,7 @@ anyio==4.13.0
 asgiref==3.11.1
 certifi==2026.2.25
 charset-normalizer==3.4.7
-Django==5.2.13
+Django==5.2.15
 django-extensions==4.1
 djangorestframework==3.17.1
 dotenv==0.9.9

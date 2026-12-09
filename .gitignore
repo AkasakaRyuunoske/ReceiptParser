@@ -75,3 +75,5 @@ __pycache__/
 ### VS Code ###
 .vscode/
 *.log
+
+/todo.txt

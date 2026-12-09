@@ -91,14 +91,19 @@
                             Item
                         </label>
 
-                        <input type="text"
-                               class="w-full
-                                    min-w-0
-                                    bg-black
-                                    font-mono"
-                               id="item_name_{{ rel.receipt_item_id }}"
-                               name="item_name_{{ rel.receipt_item_id }}"
-                               value="{{ rel.item_id_fk.item_name }}">
+                    <textarea
+                        class="w-full min-w-0
+                        bg-black font-mono
+                        resize-none overflow-x-auto overflow-y-hidden
+                        whitespace-pre-wrap break-words
+                        [scrollbar-color:#f5f5f5_#000]
+                        [&::-webkit-scrollbar]:w-2
+                        [&::-webkit-scrollbar-track]:bg-[#f5f5f5]
+                        [&::-webkit-scrollbar-thumb]:bg-black [&::-webkit-scrollbar-thumb]:rounded-full"
+                        id="item_name_{{ rel.receipt_item_id }}"
+                        name="item_name_{{ rel.receipt_item_id }}"
+                        rows="1"
+                        data-auto-resize>{{ rel.item_id_fk.item_name }}</textarea>
 
                     </div>
 
@@ -735,17 +740,17 @@ document
     );
 
 
-document
-    .getElementById("menuAskIfSoslo")
-    .addEventListener(
-        "click",
-        function () {
-            confirm("https://youtu.be/o5TrzdJ9Xss?si=0iZxyyRTM5rYPjfc");
+<!--document-->
+<!--    .getElementById("menuAskIfSoslo")-->
+<!--    .addEventListener(-->
+<!--        "click",-->
+<!--        function () {-->
+<!--            confirm("https://youtu.be/o5TrzdJ9Xss?si=0iZxyyRTM5rYPjfc");-->
 
-            menu.classList.add("hidden");
+<!--            menu.classList.add("hidden");-->
 
-        }
-    );
+<!--        }-->
+<!--    );-->
 
 
 document
@@ -809,4 +814,28 @@ document.addEventListener(
 );
 
 
+document.querySelectorAll("[data-auto-resize]").forEach(textarea => {
+
+    const resizeTextarea = () => {
+        textarea.style.height = "auto";
+
+        const lineHeight = parseFloat(
+            getComputedStyle(textarea).lineHeight
+        );
+
+        const maxHeight = lineHeight * 3;
+
+        textarea.style.height = Math.min(
+            textarea.scrollHeight,
+            maxHeight
+        ) + "px";
+
+        textarea.style.overflowY =
+            textarea.scrollHeight > maxHeight ? "auto" : "hidden";
+    };
+
+    textarea.addEventListener("input", resizeTextarea);
+
+    resizeTextarea();
+});
 </script>

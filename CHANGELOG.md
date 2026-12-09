@@ -1,3 +1,13 @@
+**0.12.9**
+- Switched store names color to white in product catalog page
+- Added DJO compliant documentation to product and dashboard views
+- Added auto restart to all receipt parser containers
+- Split views in separate modules
+- Fixed receipt storage page layout
+- Fixed toggleReadableFont in dashboard page
+- Fixed modal order in products catalog
+- Fixed close modal button for calendar lookup in products catalog
+
 **0.12.8**
 - Fixed receipt storage page layout
 - Added all receipts DRF API endpoint
